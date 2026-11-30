@@ -74,6 +74,13 @@ Tested against these stock BookOrbit plugin source sets:
 - **2.2.0** (BookOrbit 3.7.0): `6f8f5f4818eb737dc4d78fc5b5294fc3adb26860`.
 - **2.3.0** (BookOrbit 3.9.0): `c1dd6b4f1947ff50843a155e12e70f1e7d15f0c7`.
 - **2.4.2** (BookOrbit 3.10.0): `cf04f93832a0a89323da16fd82f32ffbc8f59fde`.
+- **2.5.0** (BookOrbit 3.11.0): `17ffd73efc41bfe7d471204799f5e4462a7c1b03`.
+
+The 2.5 profile keeps the existing adapter after reviewing the plugin-local
+translations and structured activity messages. Lifecycle, upload holds and
+undo acknowledgement behavior are unchanged. Tests load the real localized
+plugin modules and exercise the menu, reload, reconnect and sync protections.
+No saved-state migration is required.
 
 Compatibility checks fingerprint the nine source files involved in lifecycle,
 queues and API acknowledgement, plus the menu sheet in 2.x. Each version
