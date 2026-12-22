@@ -75,6 +75,13 @@ Tested against these stock BookOrbit plugin source sets:
 - **2.3.0** (BookOrbit 3.9.0): `c1dd6b4f1947ff50843a155e12e70f1e7d15f0c7`.
 - **2.4.2** (BookOrbit 3.10.0): `cf04f93832a0a89323da16fd82f32ffbc8f59fde`.
 - **2.5.0** (BookOrbit 3.11.0): `17ffd73efc41bfe7d471204799f5e4462a7c1b03`.
+- **2.6.0** (BookOrbit 3.12.0): `48148657b81194c82f5368d5b78a68339d5014cb`.
+- **2.6.1** (BookOrbit 3.13.0): `c79c0a58346e229905ce894886e9cfe1333302fc`.
+
+Version 2.6.0 matches the 2.5 profile. Version 2.6.1 changes the catalog
+sort preference in main.lua. Its own profile verifies all ten files and
+keeps the existing opening, queue and upload protections. Synchronize
+patches in Patch Manager and restart KOReader. Saved state is unchanged.
 
 The 2.5 profile keeps the existing adapter after reviewing the plugin-local
 translations and structured activity messages. Lifecycle, upload holds and

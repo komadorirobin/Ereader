@@ -228,7 +228,8 @@ cls._onPageUpdate = nil
 assert(not Opening.checkCompatibility(cls))
 cls._onPageUpdate = orig_method
 local app, row = open()
-if stock_version == "2.3.0" or stock_version == "2.4.2" or stock_version == "2.5.0" then
+if stock_version == "2.3.0" or stock_version == "2.4.2" or stock_version == "2.5.0"
+        or stock_version == "2.6.0" or stock_version == "2.6.1" then
     app:rememberRemoteProgress(row.digest, {
         percentage = 0.25, progress = "25", device = "Kobo_monza",
         device_name = "Reading room", timestamp = now,
