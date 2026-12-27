@@ -17,6 +17,21 @@ end
 -- Each profile is a complete tested source set, never a mix of releases.
 -- Ignore only the release literal; unrelated updates need no new fingerprint.
 local TESTED_PROFILES = {
+    { -- d4463fbcbf0117da7fc669faf0642a3b81da0cde (plugin 2.7.0)
+        menu_sheet = true,
+        files = {
+            ["main.lua"] = "4e26121b60684c2de9c3f0463115b261",
+            ["bookorbit_api.lua"] = "a0d744d5197fab75e2b0568b40fc05e2",
+            ["bookorbit_book_sync.lua"] = "621df3e807c4f92fc3714ca005998fbd",
+            ["bookorbit_sweep.lua"] = "7cbfc3925a0b3d2bfe9770d89e6f5690",
+            ["bookorbit_main_menu.lua"] = "626864a006f43d2ba33888e343e984dd",
+            ["bookorbit_sync_coordinator.lua"] = "2494dc3c629a693957597c98ca3457cd",
+            ["bookorbit_sync_job_runner.lua"] = "d7eba0acc26a6b8c4e23cc1f810e78ac",
+            ["bookorbit_lifecycle_outbox.lua"] = "561da057210de9362ccdfaeccd65ce88",
+            ["bookorbit_progress_sync.lua"] = "ff5f6f57649ffd387ecfc70acd65977b",
+            ["bookorbit_menu_sheet.lua"] = "d3b0c361a95c87e23ede96166892c4db",
+        },
+    },
     { -- c79c0a58346e229905ce894886e9cfe1333302fc (plugin 2.6.1)
         menu_sheet = true,
         files = {

@@ -77,6 +77,11 @@ Tested against these stock BookOrbit plugin source sets:
 - **2.5.0** (BookOrbit 3.11.0): `17ffd73efc41bfe7d471204799f5e4462a7c1b03`.
 - **2.6.0** (BookOrbit 3.12.0): `48148657b81194c82f5368d5b78a68339d5014cb`.
 - **2.6.1** (BookOrbit 3.13.0): `c79c0a58346e229905ce894886e9cfe1333302fc`.
+- **2.7.0** (BookOrbit 3.14.0): `d4463fbcbf0117da7fc669faf0642a3b81da0cde`.
+
+Version 2.7.0 adds offline catalog support and changes the sync queue.
+Its profile checks all ten files together. Synchronize patches in Patch
+Manager and restart KOReader. Keep the existing opening state.
 
 Version 2.6.0 matches the 2.5 profile. Version 2.6.1 changes the catalog
 sort preference in main.lua. Its own profile verifies all ten files and

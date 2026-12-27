@@ -85,7 +85,7 @@ preload("dump", dump)
 preload("ffi/util", { template = function(s) return s end })
 preload("ui/time", { now = function() return now end, s = function(n) return n end })
 preload("optmath", { roundPercent = function(n) return n end })
-preload("libs/libkoreader-lfs", { attributes = function() return nil end, currentdir = function() return working_dir end })
+preload("libs/libkoreader-lfs", { symlinkattributes = function() return nil end, attributes = function() return nil end, currentdir = function() return working_dir end })
 preload("datastorage", { getSettingsDir = function() return "/mock" end })
 preload("util", { trim = function(s) return s end, fixUtf8 = function(s) return s end })
 preload("ui/event", { new = function(self, name, payload) return { name = name, payload = payload } end })
@@ -229,7 +229,7 @@ assert(not Opening.checkCompatibility(cls))
 cls._onPageUpdate = orig_method
 local app, row = open()
 if stock_version == "2.3.0" or stock_version == "2.4.2" or stock_version == "2.5.0"
-        or stock_version == "2.6.0" or stock_version == "2.6.1" then
+        or stock_version == "2.6.0" or stock_version == "2.6.1" or stock_version == "2.7.0" then
     app:rememberRemoteProgress(row.digest, {
         percentage = 0.25, progress = "25", device = "Kobo_monza",
         device_name = "Reading room", timestamp = now,
@@ -342,6 +342,17 @@ assert(client:request("POST", "/koreader/plugin/match-check", { books = {{ hash 
 equal(#requests, 4, "reads, identity matching, and other books continue normally")
 if source_by_file.bookorbit_menu_sheet then
     assert(client:annotationPendingBooks({ row.digest }), "2.0 pending-annotation query is read-only and remains available")
+end
+if stock_version == "2.7.0" then
+    -- The catalog lookup uses POST but is read-only. It may run during a hold.
+    local count = #requests
+    assert(client:catalogDeviceBooks({ 7 }))
+    equal(#requests, count + 1)
+    equal(requests[#requests].path, "/koreader/plugin/catalog/books/device")
+    assert(Opening.held(app.settings, row.digest))
+    local _, blocked = client:request("POST", "/koreader/plugin/progress", { items = {{ hash = row.digest }} })
+    equal(blocked, "opening_held")
+    equal(#requests, count + 1, "the lookup never permits a progress upload")
 end
 equal(BookSync.capture(app), nil)
 app:onSuspend()
@@ -585,6 +596,7 @@ if type(app.isSamePlace) == "function" then
         snapshot = { digest = string.rep("b", 32), file = "/books/unknown.epub", title = "Unknown book" } }
     local removed = 0
     app.lifecycle_outbox = {
+        isSending = function() return false end,
         nextEntry = function() return entry end, readLatest = function() return entry end,
         markStarted = function() return entry end, isComplete = function() return false end,
         nextRetryAt = noop,
